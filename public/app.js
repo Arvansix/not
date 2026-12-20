@@ -43,6 +43,28 @@ function showDashboard() {
   loadDevices();
 }
 
+// ---- Register Device ----
+$('register-btn').onclick = async () => {
+  const name = $('deviceName').value;
+  if (!name) return alert('Nama device wajib diisi');
+  try {
+    const r = await api('/api/register', {
+      method: 'POST',
+      body: JSON.stringify({ deviceName: name }),
+    });
+    $('token-value').textContent = r.token;
+    $('register-result').style.display = 'block';
+  } catch (e) {
+    alert('Gagal: ' + e.message);
+  }
+};
+
+$('copy-token').onclick = () => {
+  const t = $('token-value').textContent;
+  navigator.clipboard.writeText(t);
+  alert('Token disalin!');
+};
+
 // ---- Devices ----
 async function loadDevices() {
   const r = await api('/api/controller/devices');
@@ -100,9 +122,9 @@ async function showDevice(device) {
   const cmd = document.createElement('div');
   cmd.innerHTML = `
     <h3>Kirim Command</h3>
-    <button onclick="sendCmd('foto')">Ambil Foto</button>
-    <button onclick="sendCmd('audio')">Rekam Audio</button>
-    <button onclick="sendCmd('screenshot')">Screenshot</button>
+    <button onclick="sendCmd('screenshot')">📸 Screenshot</button>
+    <button onclick="sendCmd('foto')">📷 Kamera</button>
+    <button onclick="sendCmd('audio')">🎤 Rekam Audio</button>
   `;
   detail.appendChild(cmd);
 }
