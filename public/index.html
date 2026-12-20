@@ -21,6 +21,19 @@
       <h1>Dashboard</h1>
       <button id="logout-btn">Keluar</button>
     </header>
+
+    <!-- Register Device -->
+    <div class="card">
+      <h3>Register Device Baru</h3>
+      <input id="deviceName" placeholder="Nama device (misal: HP Pasangan)" />
+      <button id="register-btn">Buat Token</button>
+      <div id="register-result" style="display:none; margin-top:10px;">
+        <div class="label">Token (hardcode ke APK):</div>
+        <div id="token-value" style="color:#22c55e;font-family:monospace;word-break:break-all;margin:8px 0;"></div>
+        <button id="copy-token" style="background:#22c55e;padding:8px;font-size:0.9rem;">Salin Token</button>
+      </div>
+    </div>
+
     <div id="devices"></div>
     <div id="detail"></div>
   </div>
