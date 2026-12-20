@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remote Monitor</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- Login screen -->
+  <div id="login-screen" class="screen">
+    <h1>Remote Monitor</h1>
+    <input id="password" type="password" placeholder="Password controller" />
+    <button id="login-btn">Masuk</button>
+    <p id="login-error" class="error"></p>
+  </div>
+
+  <!-- Dashboard -->
+  <div id="dashboard" class="screen hidden">
+    <header>
+      <h1>Dashboard</h1>
+      <button id="logout-btn">Keluar</button>
+    </header>
+    <div id="devices"></div>
+    <div id="detail"></div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
